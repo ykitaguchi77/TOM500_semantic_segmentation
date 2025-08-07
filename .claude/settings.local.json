@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(claude mcp add:*)",
+      "Bash(find:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(.venvScriptsActivate.ps1)",
+      "Bash(venv\\Scripts\\activate.bat:*)",
+      "Bash(python:*)",
+      "mcp__serena__write_memory",
+      "Bash(mkdir:*)",
+      "Bash(pip install:*)",
+      "mcp__serena__search_for_pattern",
+      "mcp__serena__replace_regex",
+      "mcp__serena__replace_symbol_body",
+      "mcp__serena__find_symbol",
+      "mcp__serena__get_symbols_overview"
+    ],
+    "deny": []
+  }
+}

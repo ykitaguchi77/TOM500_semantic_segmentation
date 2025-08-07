@@ -1,0 +1,36 @@
+# U-Net configuration for TOM500 dataset
+
+# Model settings
+model: unet
+encoder: resnet34
+pretrained: false  # ImageNet pretrained weights (set true for transfer learning)
+
+# Data settings
+data_dir: TOM500
+batch_size: 8
+num_workers: 4
+image_size: 256
+cache_data: false
+
+# Training settings
+epochs: 200  # Extended for adaptive loss with phase transition
+lr: 0.0001
+weight_decay: 0.0001
+loss: adaptive  # Adaptive: CE → CE+Dice based on convergence
+use_class_weights: true
+
+# Scheduler settings
+scheduler: onecycle  # OneCycleLR for faster convergence
+patience: 20
+
+# Augmentation settings
+no_augmentation: false
+rotation_limit: 15
+
+# Other settings
+seed: 42
+device: cuda
+use_amp: true
+gradient_clip: 1.0
+checkpoint_dir: checkpoints
+log_dir: logs

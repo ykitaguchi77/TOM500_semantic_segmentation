@@ -1,0 +1,16 @@
+numpy
+nibabel
+torch
+torchvision
+matplotlib
+scikit-image
+scipy
+pandas
+tqdm
+pillow
+pyyaml
+albumentations>=1.3.0
+segmentation-models-pytorch>=0.3.0
+scikit-learn
+opencv-python
+ipywidgets

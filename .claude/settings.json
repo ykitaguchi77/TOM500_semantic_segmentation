@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git config *)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~/*)",
+      "Bash(del /s /q C:\\*)",
+      "Bash(format C:*)",
+      "Bash(shutdown*)",
+      "Bash(net user *)"
+    ]
+  }
+}
