@@ -9,7 +9,7 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-from torch.cuda.amp import GradScaler, autocast
+from torch.amp import GradScaler, autocast
 from tqdm import tqdm
 from typing import Dict, Optional, Tuple, Any
 from pathlib import Path
@@ -80,7 +80,8 @@ class Trainer:
         
         # Initialize AMP
         if self.use_amp:
-            self.scaler = GradScaler()
+            from torch.amp import GradScaler
+            self.scaler = GradScaler('cuda')
         
         # Training history
         self.history = {
@@ -98,6 +99,7 @@ class Trainer:
         self.best_phase2_dice = 0
         self.current_phase = "phase1"
         self.current_epoch = 0
+        self.batch_idx = 0  # Track batch index for OneCycleLR
     
     def train_epoch(self) -> Dict[str, float]:
         """
@@ -123,7 +125,7 @@ class Trainer:
             
             # Forward pass with AMP
             if self.use_amp:
-                with autocast():
+                with autocast(device_type='cuda'):
                     outputs = self.model(images)
                     loss = self.criterion(outputs, masks)
             else:
@@ -150,7 +152,8 @@ class Trainer:
                 
                 self.optimizer.step()
             
-            # Update OneCycleLR scheduler per batch
+            # Update OneCycleLR scheduler per batch (AFTER optimizer.step())
+            # Note: OneCycleLR needs to be called after each batch
             if self.scheduler is not None and isinstance(self.scheduler, torch.optim.lr_scheduler.OneCycleLR):
                 self.scheduler.step()
             
@@ -197,7 +200,7 @@ class Trainer:
                 
                 # Forward pass
                 if self.use_amp:
-                    with autocast():
+                    with autocast(device_type='cuda'):
                         outputs = self.model(images)
                         loss = self.criterion(outputs, masks)
                 else:

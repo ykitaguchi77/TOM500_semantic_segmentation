@@ -7,6 +7,7 @@ import sys
 import argparse
 import yaml
 import json
+import warnings
 from pathlib import Path
 from datetime import datetime
 
@@ -331,6 +332,10 @@ def get_scheduler(optimizer, args, steps_per_epoch):
 
 def main():
     """Main training function"""
+    
+    # Suppress OneCycleLR warning (it's expected behavior for first batch)
+    warnings.filterwarnings("ignore", message="Detected call of `lr_scheduler.step()` before `optimizer.step()`")
+    warnings.filterwarnings("ignore", category=UserWarning, module="torch.optim.lr_scheduler")
     
     # Parse arguments
     args = parse_args()
